@@ -1,0 +1,59 @@
+/* 2026, wrapped: additions to /style.css */
+
+.top3 .show-title { -webkit-line-clamp: 3; margin-bottom: 2px; }
+html { scroll-padding-top: 16px; }
+.wrapped-updated { font-family: monospace; font-size: 0.85rem; color: var(--content); }
+.wrapped-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0.5rem; }
+.wrapped-jump a {
+  font-size: 0.9rem; line-height: 1.2; padding: 5px 12px; border: 1px solid var(--tertiary);
+  border-radius: 999px; text-decoration: none; transition: background-color 0.2s ease-in-out;
+}
+.wrapped-jump a:hover { background-color: var(--link-hover); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.wrapped h2 { margin-top: 2.5rem; }
+.top3 { display: grid; grid-template-columns: 1.36fr 1fr 1fr; gap: 1.25rem 1rem; align-items: end; list-style: none; margin: 0; padding: 0; }
+.top3 > li { min-width: 0; align-self: start; }
+.top3 .show-poster img { display: block; width: 100%; height: auto; aspect-ratio: var(--shape); object-fit: cover; }
+.top3 .show-title { font-size: 1.05rem; }
+.top3 > li:first-child .show-title { font-size: 1.3rem; }
+.top3 .show-meta { font-size: 0.92rem; color: var(--content); }
+.top3 .show-rank { font-size: 0.9rem; }
+.poster { --shape: 210 / 295; }
+.square { --shape: 1; }
+.wide { --shape: 16 / 9; grid-template-columns: 1fr 1fr; }
+.wide > li:first-child { grid-column: 1 / -1; --shape: 21 / 9; }
+.pair > li:first-child, .pair > li { grid-column: auto; --shape: 420 / 180; }
+.trio > li, .trio > li:first-child { --shape: 420 / 180; }
+.pick { display: block; }
+.wrapped a.pick { color: inherit; text-decoration: none; }
+.wrapped a.pick:hover .show-title { text-decoration: underline; }
+.footer { color: var(--content); }
+@media (max-width: 768px) {
+  .top3 { gap: 1rem 0.6rem; }
+  .top3 .show-title { font-size: 0.92rem; }
+  .top3 > li:first-child .show-title { font-size: 1.05rem; }
+  .top3 .show-meta { font-size: 0.85rem; }
+}
+/* Phones: image on the left, words beside it, so longer notes stay readable. */
+@media (max-width: 600px) {
+  .poster, .square { grid-template-columns: 1fr; }
+  .poster .pick, .square .pick { display: grid; grid-template-columns: 104px 1fr; column-gap: 14px; grid-template-rows: auto 1fr; }
+  .poster > li:first-child .pick, .square > li:first-child .pick { grid-template-columns: 140px 1fr; }
+  .poster .show-poster, .square .show-poster { grid-row: 1 / 3; align-self: start; }
+  .poster .show-title, .square .show-title { margin-top: 0; }
+  .top3 .show-meta { font-size: 0.95rem; }
+}
+@media (max-width: 600px) { .pair, .trio { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+.credits{margin-top:.4rem}
+.credits summary{cursor:pointer;list-style:none;display:inline-block;padding:.35rem .5rem;text-decoration:underline;text-underline-offset:.15em}
+.credits summary::-webkit-details-marker{display:none}
+.video > li, .video > li:first-child { --shape: 16 / 9; }
+.top3 video { display: block; width: 100%; aspect-ratio: var(--shape); object-fit: cover; object-position: 50% 56%; background: #000; }
+.top3 video:fullscreen { object-fit: contain; }
+.top3 .show-rank { pointer-events: none; }
+.play { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.play::before { content: ""; position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px; border-radius: 50%; background: rgba(0, 0, 0, .65); }
+.play::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -11px 0 0 -7px; border: solid transparent; border-width: 11px 0 11px 19px; border-left-color: #fff; }
+.play:hover::before, .play:focus-visible::before { background: #000; }
